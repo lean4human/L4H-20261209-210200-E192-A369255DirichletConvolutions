@@ -24,6 +24,30 @@
           "value": "这两条恒等式通过不同的狄利克雷卷积精确表示同一个二值算术函数，将原文记载的有限项吻合推广到所有正整数下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one is in the domain. The pair (1,1) contributes to A(1), μ(1) supplies B(1), and the empty prime factor product supplies C(1). All three give one.",
+        "correspondence": {
+          "conclusion": "Each positive n satisfies both exact integer equalities, first with A(d)B(n/d) and then with H(d)C(n/d). Both left sides are the integer cast of H(n) mod 2.",
+          "correspondence": "The Lean conjunction uses the same divisor indices, multiplication order, exact quotients and parity value as the two frozen equations. The source PARI count for A038548 agrees with the square-root count because the alternating divisor count is the indicator of squares.",
+          "definitions": "A038548 is g, the count of positive divisors at most the square root, and A140773 is H, its divisor sum. A007875, A219009, and A355837 are represented by A, B, and C using the coprime factor pair count, Möbius sum, and prime factor product respectively.",
+          "hypotheses": "The source offset is one and the README requires all indices to be positive. Lean quantifies over natural n with 1 ≤ n and uses positive divisors d of n as the sum indices.",
+          "reviewer": "site-review-zMx8SmUXettep7_RwQ0TI8SDMDa6mRiPoAgtKl2D3Es",
+          "scope": "Both conjectural formulas in the 14 November 2024 note are covered. The finite agreement reported there and the subsequent proof by the fixed TrureTuring declaration are credited in their respective sources.",
+          "source_statement": "OEIS A369255 revision 15, FORMULA lines 18 and 19, gives two separately stated equalities for its parity sequence. Both are asserted in the frozen README."
+        },
+        "dependencies": "The target imports Mathlib for finite sums and products, positive divisor sets, coprime factor pairs, the Möbius function, and prime factorization. The target definitions are stated in the frozen Lean file.",
+        "domains": "The divisors and factor pairs are positive integers. The counts and remainder are natural numbers. B, C, and both convolution sums have integer values.",
+        "evidence": {
+          "audit_sha256": "1f8fac13ff85ef455e8f96c151caf993c5dbb2f082250b8e462d7942d705d427",
+          "owner_pull_request": 1,
+          "proposal_sha256": "347916a81a9f01f6897b7c0bb32251d768a29091f4db22d7dbe5dab0d2cf2d5b"
+        },
+        "nonvacuity": "At n = 1 the shared hypothesis holds, the divisor set is {1}, and both exact equalities evaluate to 1 = 1. Every positive composite index remains in scope.",
+        "preparer": "site-publication-55f2d52be0ce0f1e509e07e25067650c5246cbd9",
+        "reviewer": "site-review-zMx8SmUXettep7_RwQ0TI8SDMDa6mRiPoAgtKl2D3Es",
+        "source_sha256": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991",
+        "target_digest": "dab5c7cf76265578baeefa684c59982354aea398e6053241b15079c95f942082"
+      },
       "source": {
         "authors": [
           "Sequence Machine"
@@ -34,7 +58,7 @@
         "revision": "55f2d52be0ce0f1e509e07e25067650c5246cbd9",
         "sha256": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dab5c7cf76265578baeefa684c59982354aea398e6053241b15079c95f942082"
     }
   }
