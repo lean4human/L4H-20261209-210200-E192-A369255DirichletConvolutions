@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210200-E192-A369255DirichletConvolutions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that both convolution identities conjectured in the A369255 FORMULA note hold for every positive integer $n$:\n$$\na(n)=\\sum_{d\\mid n} A(d)B(n/d),\n$$\n$$\na(n)=\\sum_{d\\mid n} H(d)C(n/d).\n$$\nHere $a(n)=H(n)\\bmod 2$. Both equalities are exact integer equalities.",
+          "title": "The two Sequence Machine Dirichlet convolution conjectures for OEIS A369255",
+          "value": "The identities give two exact Dirichlet convolutions for the same bit-valued arithmetic function, extending the reported finite agreement to all positive indices."
+        },
+        "zh": {
+          "statement": "证明 A369255 公式栏中的两条卷积猜想对每个正整数 $n$ 都成立。\n$$\na(n)=\\sum_{d\\mid n} A(d)B(n/d),\n$$\n$$\na(n)=\\sum_{d\\mid n} H(d)C(n/d).\n$$\n这里 $a(n)=H(n)\\bmod 2$。两个等式均为整数中的精确等式。",
+          "title": "OEIS A369255 的两条 Sequence Machine 狄利克雷卷积猜想",
+          "value": "这两条恒等式通过不同的狄利克雷卷积精确表示同一个二值算术函数，将原文记载的有限项吻合推广到所有正整数下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sequence Machine"
+        ],
+        "locator": "A369255, revision #15 (8 July 2025), FORMULA (%F), both unnumbered convolution conjectures in the contribution dated 14 November 2024. OFFSET (%O) is 1.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen authored OEIS A369255 and communicated both conjectures on 14 November 2024, explicitly crediting Sequence Machine as their source. The entry reports finite agreement for the first $2^{20}$ terms. The fixed TrureTuring module defines the arithmetic functions used in both formulas and proves both exact identities for every positive integer in its theorem result; its proof covers both formulas including index $1$.",
+        "revision": "55f2d52be0ce0f1e509e07e25067650c5246cbd9",
+        "sha256": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991"
+      },
+      "state": "preparing",
+      "target_digest": "dab5c7cf76265578baeefa684c59982354aea398e6053241b15079c95f942082"
+    }
+  }
 }
