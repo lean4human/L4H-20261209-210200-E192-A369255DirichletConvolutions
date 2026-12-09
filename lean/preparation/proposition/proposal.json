@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\na(n)=\\sum_{d\\mid n} A(d)B(n/d),\n$$",
+      "id": "A369255-formula-18",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (((A369255.H n % 2 : ℕ) : ℤ) =\n      ∑ d ∈ n.divisors, (A369255.A d : ℤ) * A369255.B (n / d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\sum_{d\\mid n} H(d)C(n/d).\n$$",
+      "id": "A369255-formula-19",
+      "lean_fragment": "    (((A369255.H n % 2 : ℕ) : ℤ) =\n      ∑ d ∈ n.divisors, (A369255.H d : ℤ) * A369255.C (n / d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55f2d52be0ce0f1e509e07e25067650c5246cbd9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states both integer convolution equalities for every positive index, with the same parity remainder on the left and all five auxiliary sequence definitions explicit.",
+      "credit": "Sequence Machine is credited for both conjectures in Antti Karttunen’s OEIS contribution on 14 November 2024. Karttunen authored the entry and communicated the conjectures. The fixed TrureTuring declaration proves both conjectures.",
+      "motivation": "OEIS A369255 reports that two Dirichlet convolution formulas agree with its parity sequence for the first 1,048,576 terms. The conjectures ask whether the identities extend to every positive index.",
+      "statement": "Prove that both convolution identities conjectured in the A369255 FORMULA note hold for every positive integer $n$:\n$$\na(n)=\\sum_{d\\mid n} A(d)B(n/d),\n$$\n$$\na(n)=\\sum_{d\\mid n} H(d)C(n/d).\n$$\nHere $a(n)=H(n)\\bmod 2$. Both equalities are exact integer equalities.",
+      "title": "The two Sequence Machine Dirichlet convolution conjectures for OEIS A369255"
+    },
+    "zh": {
+      "contribution": "冻结目标明确给出五个辅助数列的定义。在每个正整数下标处，两条整数卷积等式左端取同一个奇偶余数。",
+      "credit": "两条猜想由 Sequence Machine 提出，Antti Karttunen 于 2024 年 11 月 14 日将它们增录到他撰写的 OEIS 条目。TrureTuring 的固定声明证明了两条猜想。",
+      "motivation": "OEIS A369255 记载，两种狄利克雷卷积与该奇偶性数列的前 1,048,576 项吻合。两条猜想要求把这样的精确等式推广到所有正整数下标。",
+      "statement": "证明 A369255 公式栏中的两条卷积猜想对每个正整数 $n$ 都成立。\n$$\na(n)=\\sum_{d\\mid n} A(d)B(n/d),\n$$\n$$\na(n)=\\sum_{d\\mid n} H(d)C(n/d).\n$$\n这里 $a(n)=H(n)\\bmod 2$。两个等式均为整数中的精确等式。",
+      "title": "OEIS A369255 的两条 Sequence Machine 狄利克雷卷积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210200-E192-A369255DirichletConvolutions",
+  "review_scope": {
+    "boundary_cases": "The index one is in the domain. The pair (1,1) contributes to A(1), μ(1) supplies B(1), and the empty prime factor product supplies C(1). All three give one.",
+    "correspondence": {
+      "conclusion": "Each positive n satisfies both exact integer equalities, first with A(d)B(n/d) and then with H(d)C(n/d). Both left sides are the integer cast of H(n) mod 2.",
+      "correspondence": "The Lean conjunction uses the same divisor indices, multiplication order, exact quotients and parity value as the two frozen equations. The source PARI count for A038548 agrees with the square-root count because the alternating divisor count is the indicator of squares.",
+      "definitions": "A038548 is g, the count of positive divisors at most the square root, and A140773 is H, its divisor sum. A007875, A219009, and A355837 are represented by A, B, and C using the coprime factor pair count, Möbius sum, and prime factor product respectively.",
+      "hypotheses": "The source offset is one and the README requires all indices to be positive. Lean quantifies over natural n with 1 ≤ n and uses positive divisors d of n as the sum indices.",
+      "reviewer": "site-review-zMx8SmUXettep7_RwQ0TI8SDMDa6mRiPoAgtKl2D3Es",
+      "scope": "Both conjectural formulas in the 14 November 2024 note are covered. The finite agreement reported there and the subsequent proof by the fixed TrureTuring declaration are credited in their respective sources.",
+      "source_statement": "OEIS A369255 revision 15, FORMULA lines 18 and 19, gives two separately stated equalities for its parity sequence. Both are asserted in the frozen README."
+    },
+    "dependencies": "The target imports Mathlib for finite sums and products, positive divisor sets, coprime factor pairs, the Möbius function, and prime factorization. The target definitions are stated in the frozen Lean file.",
+    "domains": "The divisors and factor pairs are positive integers. The counts and remainder are natural numbers. B, C, and both convolution sums have integer values.",
+    "nonvacuity": "At n = 1 the shared hypothesis holds, the divisor set is {1}, and both exact equalities evaluate to 1 = 1. Every positive composite index remains in scope.",
+    "preparer": "site-publication-55f2d52be0ce0f1e509e07e25067650c5246cbd9",
+    "reviewer": "site-review-zMx8SmUXettep7_RwQ0TI8SDMDa6mRiPoAgtKl2D3Es",
+    "source_sha256": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991",
+    "target_digest": "dab5c7cf76265578baeefa684c59982354aea398e6053241b15079c95f942082"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sequence Machine"
+    ],
+    "locator": "A369255, revision #15 (8 July 2025), FORMULA (%F), both unnumbered convolution conjectures in the contribution dated 14 November 2024. OFFSET (%O) is 1.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen authored OEIS A369255 and communicated both conjectures on 14 November 2024, explicitly crediting Sequence Machine as their source. The entry reports finite agreement for the first $2^{20}$ terms. The fixed TrureTuring module defines the arithmetic functions used in both formulas and proves both exact identities for every positive integer in its theorem result; its proof covers both formulas including index $1$.",
+    "revision": "55f2d52be0ce0f1e509e07e25067650c5246cbd9",
+    "sha256": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991"
+  },
+  "source_digest": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991",
+  "sources": {
+    "README.md": {
+      "sha256": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A038548: the positive divisors at most the square root of n. -/\nnoncomputable def A369255.g (n : ℕ) : ℕ :=\n  (n.divisors.filter (fun d => d * d ≤ n)).card\n\n/-- A140773: inverse Möbius transform of A038548. -/\nnoncomputable def A369255.H (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, A369255.g d\n\n/-- A007875: unordered coprime positive factor pairs. -/\nnoncomputable def A369255.A (n : ℕ) : ℕ :=\n  (n.divisorsAntidiagonal.filter (fun rs => rs.1 ≤ rs.2 ∧ rs.1.Coprime rs.2)).card\n\n/-- A219009: the fourth-power Möbius sum. -/\nnoncomputable def A369255.B (n : ℕ) : ℤ :=\n  ∑ d ∈ n.divisors, if d ^ 4 ∣ n then ArithmeticFunction.moebius (n / d ^ 4) else 0\n\n/-- A355837: the multiplicative prime-power prescription. -/\nnoncomputable def A369255.C (n : ℕ) : ℤ :=\n  ∏ p ∈ n.primeFactors,\n    (2 : ℤ) * ((n.factorization p % 2 : ℕ) : ℤ) *\n      (-1 : ℤ) ^ ((n.factorization p + 1) / 2)\n\n/-- The two convolution conjectures reported in OEIS A369255 on 14 November 2024. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (((A369255.H n % 2 : ℕ) : ℤ) =\n      ∑ d ∈ n.divisors, (A369255.A d : ℤ) * A369255.B (n / d)) ∧\n    (((A369255.H n % 2 : ℕ) : ℤ) =\n      ∑ d ∈ n.divisors, (A369255.H d : ℤ) * A369255.C (n / d))\n",
+    "state": "preparing",
+    "target_digest": "dab5c7cf76265578baeefa684c59982354aea398e6053241b15079c95f942082"
+  },
+  "target_id": "proposition"
+}
