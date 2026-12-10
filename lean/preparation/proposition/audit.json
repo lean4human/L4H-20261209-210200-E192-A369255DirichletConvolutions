@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the divisor sum has the term d = 1. H(1) = 1, A(1) counts the pair (1,1), and B(1) = μ(1) = 1, so both sides are the integer one.",
+      "clause": "A369255-formula-18",
+      "conclusion": "The first conjunct has exactly the equality from OEIS %F line 18. It equates the integer cast of H(n) mod 2 to the sum of A007875(d) times A219009(n/d) over the positive divisors d of n.",
+      "definitions": "The left side is the natural remainder of the A140773 divisor sum H(n), cast to ℤ. On the right A007875 counts unordered coprime positive factor pairs with r ≤ s. A219009 sums μ(n/d⁴) over positive d whose fourth powers divide the argument.",
+      "dependencies": "The frozen definition uses Mathlib natural divisors, divisor antidiagonals, coprimality, and the integer Möbius function. The first conjunct is stated directly in those definitions.",
+      "hypotheses": "For 1 ≤ n, each d in n.divisors is positive and divides n, so n / d is a positive exact quotient. A positive d with d⁴ dividing an argument also divides that argument, which justifies the filter in B.",
+      "nonvacuity": "The shared bound 1 ≤ n holds at n = 1 and at every positive index. The formula uses the actual divisor finset and evaluates nontrivially already at n = 1.",
+      "quantifiers": "OEIS offset 1 and the frozen statement quantify over every positive integer n. The first conjunct is under the shared Lean binder ∀ n : ℕ, 1 ≤ n →, and d ranges over n.divisors.",
+      "scope_and_credit": "Sequence Machine is credited for this first conjecture in Karttunen’s 14 November 2024 note. The first 2^20 terms are reported as checked there. TrureTuring proves the universal equality in the first branch of its fixed result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the divisor set is {1} and the prime factor set for C(1) is empty. Thus H(1) = 1 and C(1) = 1 give the integer one on both sides.",
+      "clause": "A369255-formula-19",
+      "conclusion": "The second conjunct is the integer equality in OEIS %F line 19. The left side is the same parity remainder, and the right side sums A140773(d) times A355837(n/d). The equality is asserted at every positive index.",
+      "definitions": "H is the divisor sum of the square-root divisor count g, identifying A140773. C is A355837 with local factor 2(e mod 2)(−1)^⌊(e+1)/2⌋ for prime exponent e. Lean natural division computes the floor in that exponent.",
+      "dependencies": "The frozen definition uses Mathlib divisors, prime factors, and prime exponents. The natural remainder and integer coercions identify the left side, and the cast of H(d) supplies the first factor in the integer sum.",
+      "hypotheses": "The hypothesis 1 ≤ n gives positive n, and the positive divisor d of n makes n / d a positive exact quotient. C uses the prime factors of that quotient, with no restriction on their exponents.",
+      "nonvacuity": "The natural index one satisfies the hypothesis and already tests the empty-product convention. Positive composite indices also satisfy the hypothesis, with every prime exponent pattern admitted.",
+      "quantifiers": "The second conjunct shares the same universal natural index n and bound 1 ≤ n. Its sum ranges over all positive divisors d of n, and the prime product inside C uses the distinct primes of its argument.",
+      "scope_and_credit": "Sequence Machine is credited for this second conjecture in Karttunen’s 14 November 2024 note. The fixed TrureTuring result proves the exact integer equality in its second branch and covers the index one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "347916a81a9f01f6897b7c0bb32251d768a29091f4db22d7dbe5dab0d2cf2d5b",
+  "repository": "lean4human/L4H-20261209-210200-E192-A369255DirichletConvolutions",
+  "reviewer_operation": "site-review-zMx8SmUXettep7_RwQ0TI8SDMDa6mRiPoAgtKl2D3Es",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS A369255 revision 15 gives the parity definition in %N and %F, its divisor computation in %o, and offset 1 in %O. Its 14 November 2024 note has exactly two conjectured equalities, on lines 18 and 19. The frozen README states both and the frozen Lean target conjoins their integer forms under one universal positive-index quantifier. The finite check reported in the note provides background. The Dirichlet inverse cross-reference is recorded separately in %Y.",
+  "source_digest": "fa40a8fa717c5370da7d9846ca6a216024eb2d14c5f03450ed9045bbe8eaf991",
+  "target_id": "proposition"
+}
